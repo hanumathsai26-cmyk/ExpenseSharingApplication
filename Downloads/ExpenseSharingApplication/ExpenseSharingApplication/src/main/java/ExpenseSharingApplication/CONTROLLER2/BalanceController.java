@@ -25,19 +25,18 @@ public class BalanceController {
 	@Autowired
     private BalanceRepository balanceRepo;
 
-    // Add new balance
     @PostMapping
     public Balance addBalance(@RequestBody Balance balance) {
         return balanceRepo.save(balance);
     }
 
-    // Get all balances
+    
     @GetMapping
     public List<Balance> getAllBalances() {
         return balanceRepo.findAll();
     }
 
-    // Get balance for a specific user
+    
     @GetMapping("/{userId}")
     public Balance getBalanceByUser(@PathVariable int userId) {
         return balanceRepo.findbyUserId(userId); // assuming method exists in repository
