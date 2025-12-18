@@ -23,9 +23,9 @@ public class ExpenseService {
 	public Expense addExpense(Expense expense) {
 		expenseRepository.save(expense);
 
-		// Simple Equal Split Logic (Example)
+		
 		Balance balance = new Balance();
-		balance.setUserId(2);                 // user who owes
+		balance.setUserId(2);                 
 		balance.setOwesToUserId(expense.getPaidByUserId());
 		balance.setAmount(expense.getAmount() / 2);
 
