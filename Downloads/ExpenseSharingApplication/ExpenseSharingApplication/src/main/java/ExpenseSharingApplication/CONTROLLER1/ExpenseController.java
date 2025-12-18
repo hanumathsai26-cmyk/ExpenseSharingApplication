@@ -21,13 +21,13 @@ public class ExpenseController {
 	 @Autowired
 	    private ExpenseRepository expenseRepo;
 
-	    // Add new expense
+	    
 	    @PostMapping
 	    public Expense addExpense(@RequestBody Expense expense) {
 	        return expenseRepo.save(expense);
 	    }
 
-	    // Get all expenses
+	   
 	    @GetMapping
 	    public List<Expense> getAllExpenses() {
 	        return expenseRepo.findAll();
